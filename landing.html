@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Landing — Simple</title>
+    <meta name="description" content="Simple landing page example" />
+    <style>
+      :root{
+        --bg:#0f172a; /* slate-900 */
+        --card:#0b1220;
+        --muted:#94a3b8;
+        --accent:#7c3aed; /* purple-600 */
+        --glass: rgba(255,255,255,0.03);
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{
+        margin:0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        background: linear-gradient(180deg,var(--bg), #071029 80%);
+        color:#e6eef8;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+        line-height:1.4;
+        padding:2rem;
+      }
+      .container{
+        max-width:1100px;
+        margin:0 auto;
+      }
+      header{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:1rem;
+        margin-bottom:2.5rem;
+      }
+      .brand{
+        display:flex;align-items:center;gap:.75rem;
+      }
+      .logo{
+        width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+        box-shadow:0 6px 18px rgba(124,58,237,0.18), inset 0 -6px 18px rgba(255,255,255,0.04);
+      }
+      h1{font-size:clamp(1.6rem,3vw,2.4rem);margin:0}
+      p.lead{color:var(--muted);margin:.5rem 0 1.25rem;max-width:60ch}
+      .hero{
+        display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:center;
+      }
+      .card{
+        background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+        padding:1.25rem;border-radius:12px;border:1px solid rgba(255,255,255,0.04);
+      }
+      .cta{
+        display:flex;gap:.6rem;align-items:center;margin-top:1rem;
+      }
+      .btn{
+        background:var(--accent);color:white;padding:.65rem 1rem;border-radius:10px;border:0;font-weight:600;cursor:pointer;
+        box-shadow:0 8px 30px rgba(124,58,237,0.2);
+      }
+      .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);box-shadow:none}
+      .features{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.25rem}
+      .feature{background:var(--glass);padding:.75rem;border-radius:8px;border:1px solid rgba(255,255,255,0.02);min-height:86px}
+      .feature h4{margin:0 0 .4rem;font-size:1rem}
+      .feature p{margin:0;color:var(--muted);font-size:.92rem}
+      .aside-card{position:relative}
+      .signup{
+        display:flex;flex-direction:column;gap:.6rem
+      }
+      .input{padding:.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+      footer{opacity:.9;margin-top:2.2rem;color:var(--muted);font-size:.92rem;text-align:center}
+
+      /* Responsive */
+      @media (max-width:880px){
+        .hero{grid-template-columns:1fr;}
+        .features{grid-template-columns:repeat(2,1fr)}
+        .aside-card{order:-1}
+      }
+      @media (max-width:520px){
+        .features{grid-template-columns:1fr}
+        header{flex-direction:column;align-items:flex-start;gap:.75rem}
+        .cta{flex-direction:column;align-items:stretch}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden></div>
+          <div>
+            <strong>Ktirio</strong>
+            <div style="font-size:.82rem;color:var(--muted)">AI-powered creative tools</div>
+          </div>
+        </div>
+        <nav style="display:flex;gap:1rem;align-items:center">
+          <a href="#features" style="color:var(--muted);text-decoration:none">Features</a>
+          <a href="#pricing" style="color:var(--muted);text-decoration:none">Pricing</a>
+          <a href="#" class="btn" onclick="document.getElementById('signup-email').focus();return false">Get started</a>
+        </nav>
+      </header>
+
+      <main class="hero">
+        <section>
+          <h1>Create stunning images with AI — fast and simple</h1>
+          <p class="lead">Generate, edit and iterate on visuals using AI-assisted tools made for creators. No steep learning curve — just inspiration to production.</p>
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem">
+              <div>
+                <strong>Try the preview</strong>
+                <div style="color:var(--muted);font-size:.92rem">No credit card required — start for free</div>
+              </div>
+              <div style="display:flex;gap:.5rem">
+                <button class="btn" onclick="ctaAction()">Start free</button>
+                <button class="btn ghost" onclick="learnMore()">Learn more</button>
+              </div>
+            </div>
+            <div class="features" id="features" style="margin-top:1rem">
+              <div class="feature"><h4>Fast</h4><p>Generate high-quality images in seconds.</p></div>
+              <div class="feature"><h4>Editable</h4><p>Refine outputs with intuitive controls.</p></div>
+              <div class="feature"><h4>Affordable</h4><p>Flexible pricing and free trial tiers.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="aside-card card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <strong style="font-size:1rem">Join the waitlist</strong>
+              <div style="color:var(--muted);font-size:.88rem">Be the first to try new features</div>
+            </div>
+            <div style="font-size:.88rem;color:var(--muted)">Free</div>
+          </div>
+
+          <form class="signup" onsubmit="event.preventDefault(); submitEmail();">
+            <input id="signup-email" class="input" type="email" placeholder="you@company.com" required />
+            <div style="display:flex;gap:.6rem">
+              <button class="btn" type="submit">Join</button>
+              <button class="btn ghost" type="button" onclick="document.getElementById('signup-email').value=''">Clear</button>
+            </div>
+            <div style="font-size:.82rem;color:var(--muted);margin-top:.6rem">We respect your privacy. No spam.</div>
+          </form>
+        </aside>
+      </main>
+
+      <section style="margin-top:1.6rem" id="pricing">
+        <h2 style="margin:0 0 .6rem">Plans for every creator</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+          <div class="card"><strong>Starter</strong><div style="color:var(--muted)">Free • Basic features</div></div>
+          <div class="card"><strong>Pro</strong><div style="color:var(--muted)">$12 / month • higher limits</div></div>
+          <div class="card"><strong>Team</strong><div style="color:var(--muted)">Custom • collaboration</div></div>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Ktirio — Built with care. • <a href="#" style="color:var(--muted);text-decoration:none">Privacy</a>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      function ctaAction(){
+        document.getElementById('signup-email').scrollIntoView({behavior:'smooth'});
+        document.getElementById('signup-email').focus();
+      }
+      function learnMore(){
+        location.hash = '#features';
+      }
+      function submitEmail(){
+        const email = document.getElementById('signup-email').value.trim();
+        if(!email) return alert('Please enter an email');
+        // In a real app, send to server. Here we just show a friendly message.
+        alert('Thanks! We\'ll notify ' + email + ' when we launch.');
+        document.getElementById('signup-email').value='';
+      }
+    </script>
+  </body>
+</html>
