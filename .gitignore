@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+build/
+.firebase/
+functions/lib/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+firebase-debug.log
+*-debug.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+screenshot.png
+*.screenshot.png
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# TypeScript
+*.tsbuildinfo
