@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useAuthContext } from '@/features/authentication';
+import { useFirebaseUser } from '@/hooks/useFirebaseUser';
 import AuthLayout from './layouts/AuthLayout';
 import AppLayout from './layouts/AppLayout';
 
@@ -27,20 +29,34 @@ interface ProtectedRouteProps {
 
 /**
  * ProtectedRoute - HOC para rotas que requerem autenticação
- * TODO: Integrar com Firebase Auth da ETAPA 1
  */
 function ProtectedRoute({ children, requireAdmin = false }: ProtectedRouteProps & { requireAdmin?: boolean }) {
-  // TODO: Substituir por verificação real do Firebase Auth
-  const isAuthenticated = true; // Placeholder
-  const userRole = 'admin'; // TODO: Buscar do Firebase Auth
+  const { user, loading } = useAuthContext();
+  const { user: firestoreUser, loading: firestoreLoading } = useFirebaseUser();
 
-  if (!isAuthenticated) {
+  // Show loading state while checking authentication
+  if (loading || firestoreLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto"></div>
+          <p className="mt-4 text-[#717182]">Carregando...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Redirect to login if not authenticated
+  if (!user) {
     return <Navigate to="/login" replace />;
   }
 
   // Role check para rotas admin
-  if (requireAdmin && userRole !== 'admin' && userRole !== 'owner') {
-    return <Navigate to="/" replace />;
+  if (requireAdmin) {
+    const userRole = firestoreUser?.role || 'user';
+    if (userRole !== 'admin' && userRole !== 'owner') {
+      return <Navigate to="/" replace />;
+    }
   }
 
   return <>{children}</>;
@@ -51,10 +67,22 @@ function ProtectedRoute({ children, requireAdmin = false }: ProtectedRouteProps 
  * Redireciona para / se já autenticado
  */
 function PublicRoute({ children }: ProtectedRouteProps) {
-  // TODO: Substituir por verificação real do Firebase Auth
-  const isAuthenticated = false; // Placeholder
+  const { user, loading } = useAuthContext();
 
-  if (isAuthenticated) {
+  // Show loading state while checking authentication
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto"></div>
+          <p className="mt-4 text-[#717182]">Carregando...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Redirect to home if already authenticated
+  if (user) {
     return <Navigate to="/" replace />;
   }
 

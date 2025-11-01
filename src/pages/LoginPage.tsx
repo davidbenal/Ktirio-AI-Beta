@@ -1,21 +1,50 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Login } from '@/features/authentication';
+import { useAuthContext } from '@/features/authentication/components/AuthProvider';
+import { useToast } from '@/components/ToastProvider';
+
 /**
  * LoginPage - Wrapper para componente Login
  * Inclui AuthLayout e lógica de navegação
  */
 export default function LoginPage() {
-  return (
-    <div className="space-y-6">
-      <div className="text-center">
-        <h2 className="text-2xl font-bold text-[#030213]">Bem-vindo de volta</h2>
-        <p className="text-sm text-[#717182] mt-2">
-          Entre para continuar criando com IA
-        </p>
-      </div>
+  const navigate = useNavigate();
+  const { signInWithGoogle } = useAuthContext();
+  const { showError, showSuccess } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
 
-      {/* TODO: Integrar componente Login da ETAPA 1 */}
-      <div className="text-center py-8 text-[#717182]">
-        <p>Login Component (ETAPA 1) será integrado aqui</p>
-      </div>
-    </div>
+  const handleGoogleSignIn = async () => {
+    try {
+      setIsLoading(true);
+      await signInWithGoogle();
+      showSuccess('Login realizado!', 'Bem-vindo de volta!');
+      navigate('/');
+    } catch (error) {
+      console.error('Google sign in error:', error);
+      const errorMessage = error instanceof Error ? error.message : 'Erro ao fazer login com Google';
+      showError('Erro no login', errorMessage);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleEmailContinue = async (email: string) => {
+    // TODO: Navigate to password page or handle email/password login flow
+    // For now, just show a message
+    showError('Em desenvolvimento', 'Login com email/senha será implementado em breve');
+  };
+
+  const handleSignUpClick = () => {
+    navigate('/signup');
+  };
+
+  return (
+    <Login
+      onGoogleSignIn={handleGoogleSignIn}
+      onEmailContinue={handleEmailContinue}
+      onSignUpClick={handleSignUpClick}
+      isLoading={isLoading}
+    />
   );
 }

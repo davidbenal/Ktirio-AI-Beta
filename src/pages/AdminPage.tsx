@@ -2,17 +2,33 @@ import { useState } from 'react';
 import { Dashboard, UsersTable, CouponsManager, TrialLinksManager } from '@/features/admin';
 import { UserRole } from '@/types/roles';
 import { Users, LayoutDashboard, Ticket, Link } from 'lucide-react';
+import { useAuthContext } from '@/features/authentication/components/AuthProvider';
+import { useFirebaseUser } from '@/hooks/useFirebaseUser';
 
 /**
  * AdminPage - Painel administrativo
  * Acesso restrito a usuários com role admin
  */
 export default function AdminPage() {
-  // TODO: Buscar do Firebase Auth (user context)
-  const userRole: UserRole = 'admin';
-  const userEmail = 'admin@ktirio.ai';
+  const { user } = useAuthContext();
+  const { user: firestoreUser, loading } = useFirebaseUser();
+
+  const userRole: UserRole = (firestoreUser?.role as UserRole) || 'user';
+  const userEmail = user?.email || '';
 
   const [activeTab, setActiveTab] = useState<'dashboard' | 'users' | 'coupons' | 'trials'>('dashboard');
+
+  // Show loading state while fetching user data
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto"></div>
+          <p className="mt-4 text-[#717182]">Carregando...</p>
+        </div>
+      </div>
+    );
+  }
 
   const tabs = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
